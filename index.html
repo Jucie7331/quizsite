@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e1621">
+  <meta name="description" content="quiz (@quizer1bot) — Telegram-бот для создания опросов: вопросы с одним или несколькими вариантами, анонимность, срок, статистика и экспорт CSV.">
+  <title>quiz (@quizer1bot) — бот для опросов в Telegram</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="nav">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28">
+          <rect width="32" height="32" rx="9" fill="#2aabee"/>
+          <path fill="#f4fbff" d="M8.2 15.2 23.4 9.3c.7-.3 1.4.4 1.2 1.1l-2.2 10.4c-.2.8-.9 1.1-1.6.7l-4.4-3.2-2.1 2c-.3.3-.8.1-.9-.3l-.6-3.6 7.6-6.8c.3-.3 0-.6-.4-.4l-9.4 5.9-3.4-1.1c-.8-.2-.8-1.2.1-1.4z"/>
+        </svg>
+      </span>
+      <span>quiz</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Меню</button>
+    <nav class="nav-links" id="nav-links">
+      <a href="#features">Возможности</a>
+      <a href="#flow">Сценарии</a>
+      <a href="#demo">Демо</a>
+      <a href="#rules">Правила</a>
+      <a href="#commands">Команды</a>
+      <a href="https://t.me/quizer1bot" target="_blank" rel="noopener">@quizer1bot</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow">Бот quiz в Telegram</p>
+        <h1>Соберите мнения там, где люди уже переписываются</h1>
+        <p class="lead">
+          Бот называется <b>quiz</b>. Откройте его в Telegram как
+          <a href="https://t.me/quizer1bot" target="_blank" rel="noopener">@quizer1bot</a>
+          или по ссылке <a href="https://t.me/quizer1bot" target="_blank" rel="noopener">t.me/quizer1bot</a>.
+          Автор собирает опрос прямо в чате: название, анонимность, срок и вопросы.
+          Участники отвечают по ссылке или по ID. Автор сразу видит распределение и может скачать CSV.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="https://t.me/quizer1bot" target="_blank" rel="noopener">Открыть @quizer1bot</a>
+          <a class="btn btn-ghost" href="#demo">Попробовать сценарии</a>
+        </div>
+        <ul class="pills">
+          <li>Один или несколько вариантов</li>
+          <li>Анонимно или с именами</li>
+          <li>Один проход на человека</li>
+          <li>Экспорт в CSV</li>
+        </ul>
+      </div>
+
+      <div class="hero-stage">
+        <div class="phone phone-static" aria-hidden="true">
+          <div class="status"><span data-clock>13:06</span><span class="sig"></span></div>
+          <div class="phone-head">
+            <span class="avatar">Q</span>
+            <span>
+              <strong>quiz</strong>
+              <small><i class="online"></i> @quizer1bot</small>
+            </span>
+          </div>
+          <div class="chat">
+            <div class="msg msg-bot" style="--d:.05s">
+              Привет! Я бот для создания и прохождения опросов.
+            </div>
+            <div class="msg msg-bot" style="--d:.22s">
+              Выберите действие в меню или используйте команды:<br>
+              /create — создать опрос<br>
+              /my_surveys — мои опросы<br>
+              /help — справка
+            </div>
+            <div class="msg msg-user" style="--d:.42s">Создать опрос</div>
+            <div class="msg msg-bot" style="--d:.58s">
+              ✅ Опрос «Куда пойдём вечером?» опубликован!<br><br>
+              ID: 42<br>
+              Ссылка для участников:<br>
+              <span class="link">t.me/quizer1bot?start=survey_42</span>
+            </div>
+          </div>
+          <div class="reply">
+            <span>Создать опрос</span>
+            <span>Мои опросы</span>
+            <span>Пройти опрос</span>
+            <span>Помощь</span>
+          </div>
+        </div>
+
+        <aside class="float-card">
+          <header>
+            <span>Статистика · ID 42</span>
+            <b>25 прохождений</b>
+          </header>
+          <p>Куда идём?</p>
+          <div class="bar"><span style="--p:48%">Кофейня</span><em>48%</em><i></i></div>
+          <div class="bar"><span style="--p:32%">Парк</span><em>32%</em><i></i></div>
+          <div class="bar"><span style="--p:20%">Кино</span><em>20%</em><i></i></div>
+          <footer>Имена видны, потому что опрос не анонимный</footer>
+        </aside>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="section-head reveal">
+        <p class="eyebrow">Возможности</p>
+        <h2>Всё, что бот делает в чате</h2>
+        <p>Никакой отдельной админки: и автор, и участник остаются в Telegram.</p>
+      </div>
+      <div class="bento">
+        <article class="card card-create reveal">
+          <p class="kicker">Создание</p>
+          <h3>Опрос собирается по шагам</h3>
+          <ol>
+            <li>Название</li>
+            <li>Анонимный — да или нет</li>
+            <li>Срок или «Без ограничения»</li>
+            <li>Текст вопроса и тип ответа</li>
+            <li>Варианты, минимум два</li>
+            <li>«Ещё вопрос» или «Опубликовать»</li>
+          </ol>
+          <p class="note">На любом шаге есть «Отмена». После названия, анонимности и срока бот уже хранит черновик.</p>
+        </article>
+        <article class="card reveal">
+          <p class="kicker">Два типа вопроса</p>
+          <h3>Один клик или несколько галочек</h3>
+          <p>«Один вариант» принимает ответ сразу и открывает следующий вопрос. «Несколько вариантов» отмечает выбранное и ждёт кнопку «Далее».</p>
+        </article>
+        <article class="card reveal">
+          <p class="kicker">Как поделиться</p>
+          <h3>ID и ссылка сразу после публикации</h3>
+          <p class="link-sample">t.me/quizer1bot?start=survey_42</p>
+          <p>Ссылка ведёт в бота <b>quiz</b> — <a href="https://t.me/quizer1bot" target="_blank" rel="noopener">@quizer1bot</a>. По ней человек попадает в прохождение без ввода номера. Тот же опрос открывается кнопкой «Пройти опрос» и числовым ID.</p>
+        </article>
+        <article class="card reveal">
+          <p class="kicker">Анонимность</p>
+          <h3>Имена можно скрыть</h3>
+          <p>В анонимном опросе статистика и CSV не показывают участников. Ответы при этом сохраняются, чтобы считать проценты.</p>
+        </article>
+        <article class="card reveal">
+          <p class="kicker">Срок</p>
+          <h3>Дата или бессрочно</h3>
+          <p>Формат срока — <b>ДД.ММ.ГГГГ ЧЧ:ММ</b>, и только будущее время. После срока бот пишет, что время прохождения истекло.</p>
+        </article>
+        <article class="card reveal">
+          <p class="kicker">Один раз</p>
+          <h3>Повтор закрыт</h3>
+          <p>Один человек — одно прохождение. Если открыть опрос снова, бот ответит: «Вы уже проходили этот опрос».</p>
+        </article>
+        <article class="card card-stats reveal">
+          <div>
+            <p class="kicker">Для автора</p>
+            <h3>Проценты, люди и таблица</h3>
+            <p>В «Моих опросах» у каждой анкеты три действия: статистика, экспорт CSV и закрытие. Процент считается от числа прохождений. У вопроса с несколькими ответами сумма поэтому может быть больше 100%.</p>
+            <p class="note">Чужой опрос автор не откроет: бот отвечает «Нет доступа». После закрытия новые ответы не принимаются.</p>
+          </div>
+          <div class="mini-stats" aria-hidden="true">
+            <div class="file">
+              <span>CSV</span>
+              <div>
+                <strong>survey_42_results.csv</strong>
+                <small>вопрос, тип и выбранные варианты</small>
+              </div>
+            </div>
+            <div class="bar"><span style="--p:60%">Плед</span><em>60%</em><i></i></div>
+            <div class="bar"><span style="--p:40%">Термос</span><em>40%</em><i></i></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="flow">
+      <div class="section-head reveal">
+        <p class="eyebrow">Сценарии</p>
+        <h2>Три пути, которыми живёт опрос</h2>
+      </div>
+      <div class="flows">
+        <article class="card reveal">
+          <span class="num">01</span>
+          <h3>Автор создаёт</h3>
+          <p>Кнопка «Создать опрос» или команда /create. Бот ведёт от названия к публикации и в конце присылает ID со ссылкой.</p>
+          <ul>
+            <li>Черновик получает статус draft</li>
+            <li>После «Опубликовать» — published</li>
+            <li>Пока статус draft, пройти опрос нельзя</li>
+          </ul>
+        </article>
+        <article class="card reveal">
+          <span class="num">02</span>
+          <h3>Участник отвечает</h3>
+          <p>Ссылка или ID. Бот называет заголовок, число вопросов и анонимность, затем показывает варианты кнопками под сообщением.</p>
+          <ul>
+            <li>Не найден, не опубликован, закрыт или просрочен — будет короткий отказ</li>
+            <li>Пустой выбор в вопросе с несколькими ответами не проходит</li>
+            <li>В конце: «Спасибо! Ваши ответы сохранены.»</li>
+          </ul>
+        </article>
+        <article class="card reveal">
+          <span class="num">03</span>
+          <h3>Автор смотрит итог</h3>
+          <p>«Мои опросы» или /my_surveys. Карточка: название, ID, статус, анонимность, срок и число прохождений.</p>
+          <ul>
+            <li>Статистика — доли по каждому варианту</li>
+            <li>Если опрос не анонимный, ниже список участников</li>
+            <li>CSV приходит файлом, закрытие переводит опрос в closed</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="demo">
+      <div class="section-head reveal">
+        <p class="eyebrow">Живой макет</p>
+        <h2>Пройдите те же кнопки, что в Telegram</h2>
+        <p>Это не настоящий чат, а точная схема диалогов бота. Тексты отказов и шаги совпадают с тем, как бот отвечает в мессенджере.</p>
+      </div>
+      <div class="demo-layout reveal">
+        <div class="demo-copy">
+          <div class="tabs" role="tablist">
+            <button type="button" data-scene-tab="create" class="is-on" role="tab" aria-selected="true">Создание</button>
+            <button type="button" data-scene-tab="take" role="tab" aria-selected="false">Прохождение</button>
+            <button type="button" data-scene-tab="stats" role="tab" aria-selected="false">Статистика</button>
+          </div>
+          <ol class="stepper" id="stepper"></ol>
+          <p class="caption" id="caption"></p>
+          <button class="btn btn-ghost" id="replay" type="button">Начать сценарий сначала</button>
+        </div>
+        <div class="phone" id="phone">
+          <div class="status"><span data-clock>13:06</span><span class="sig"></span></div>
+          <div class="phone-head">
+            <span class="avatar">Q</span>
+            <span>
+              <strong>quiz</strong>
+              <small><i class="online"></i> @quizer1bot</small>
+            </span>
+          </div>
+          <div class="chat" id="chat" aria-live="polite"></div>
+          <div class="reply" id="reply" hidden></div>
+          <div class="toast" id="toast" role="status"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rules">
+      <div class="section-head reveal">
+        <p class="eyebrow">Правила</p>
+        <h2>Что бот проверяет сам</h2>
+      </div>
+      <ul class="rules reveal">
+        <li>
+          <strong>Только свои опросы</strong>
+          <span>Статистика, CSV и закрытие доступны автору. Остальным бот отвечает, что доступа нет.</span>
+        </li>
+        <li>
+          <strong>Только открытый опрос</strong>
+          <span>Пройти можно published-опрос, у которого не вышел срок и который автор не закрыл.</span>
+        </li>
+        <li>
+          <strong>Один человек — один раз</strong>
+          <span>Повторное прохождение не сохраняется. Бот прямо говорит, что опрос уже пройден.</span>
+        </li>
+        <li>
+          <strong>Анонимность в отчётах</strong>
+          <span>Имена пропадают из статистики и из файла. В неанонимном CSV есть имя и @username.</span>
+        </li>
+        <li>
+          <strong>Короткие тексты не принимаются</strong>
+          <span>Название и вопрос — хотя бы 2 символа, вариантов ответа — минимум два, пустой вариант не сохранится.</span>
+        </li>
+        <li>
+          <strong>Срок только в будущем</strong>
+          <span>Неверная дата или уже прошедшее время — бот просит ввести срок ещё раз или выбрать «Без ограничения».</span>
+        </li>
+      </ul>
+    </section>
+
+    <section id="commands">
+      <div class="section-head reveal">
+        <p class="eyebrow">Команды</p>
+        <h2>Меню и то, что можно набрать</h2>
+        <p>Бот <b>quiz</b> живёт в Telegram: <a href="https://t.me/quizer1bot" target="_blank" rel="noopener">@quizer1bot</a>. При первом /start он запоминает человека: имя, username и Telegram ID. Дальше достаточно кнопок внизу чата.</p>
+      </div>
+      <div class="commands reveal">
+        <article>
+          <code>/start</code>
+          <h3>Вход и главное меню</h3>
+          <p>Приветствие и четыре кнопки. Ссылка с <code>survey_&lt;ID&gt;</code> сразу открывает этот опрос.</p>
+        </article>
+        <article>
+          <code>/create</code>
+          <h3>Новый опрос</h3>
+          <p>Та же кнопка «Создать опрос». Мастер идёт до публикации, «Отмена» возвращает в меню.</p>
+        </article>
+        <article>
+          <code>/my_surveys</code>
+          <h3>Список автора</h3>
+          <p>Кнопка «Мои опросы». Если анкет ещё нет, бот предложит создать первую.</p>
+        </article>
+        <article>
+          <code>/help</code>
+          <h3>Короткая справка</h3>
+          <p>Кнопка «Помощь»: что делает каждый пункт меню и как выглядит ссылка на опрос.</p>
+        </article>
+      </div>
+      <p class="fine reveal">Отдельной команды для прохождения нет — только кнопка «Пройти опрос» или ссылка из опубликованного опроса.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <strong>quiz</strong>
+      <p>Бот <a href="https://t.me/quizer1bot" target="_blank" rel="noopener">@quizer1bot</a> создаёт голосование, принимает ответы и отдаёт автору итог — в том же чате Telegram.</p>
+    </div>
+    <div class="footer-actions">
+      <a class="btn" href="https://t.me/quizer1bot" target="_blank" rel="noopener">Открыть @quizer1bot</a>
+      <a class="btn btn-ghost" href="#demo">Открыть демо</a>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
